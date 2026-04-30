@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Doctors</p>
+    <h2>Physician roster</h2>
+  </div>
+</section>
+<section class="split-grid">
+  <article class="panel">
+    <div class="panel-title"><h3>{{ "Edit doctor" if edit_doctor else "Add doctor" }}</h3></div>
+    <form class="form-grid" method="post" action="{{ '/doctors/%s/edit'|format(edit_doctor.id) if edit_doctor else '/doctors' }}">
+      <label>Outlet
+        <select name="outlet_id">{% for outlet in outlets %}<option value="{{ outlet.id }}" {% if edit_doctor and edit_doctor.outlet_id == outlet.id %}selected{% endif %}>{{ outlet.name }}</option>{% endfor %}</select>
+      </label>
+      <label>Full Name<input name="full_name" type="text" value="{{ edit_doctor.full_name if edit_doctor else '' }}" required /></label>
+      <label>Specialty<input name="specialty" type="text" value="{{ edit_doctor.specialty if edit_doctor else '' }}" required /></label>
+      <label>License No.<input name="license_no" type="text" value="{{ edit_doctor.license_no if edit_doctor else '' }}" required /></label>
+      <label>Phone<input name="phone" type="text" value="{{ edit_doctor.phone if edit_doctor else '+65 ' }}" required /></label>
+      <label>Email<input name="email" type="email" value="{{ edit_doctor.email if edit_doctor else '' }}" required /></label>
+      <button type="submit">{{ "Save Doctor" if edit_doctor else "Create Doctor" }}</button>
+    </form>
+  </article>
+  <article class="panel">
+    <div class="panel-title"><h3>Doctor directory</h3></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Specialty</th><th>Outlet</th><th>Contact</th><th></th></tr></thead>
+        <tbody>
+          {% for doctor in doctors %}
+          <tr>
+            <td>{{ doctor.full_name }}</td>
+            <td>{{ doctor.specialty }}</td>
+            <td>{{ doctor.outlet.name }}</td>
+            <td>{{ doctor.phone }}</td>
+            <td><a class="inline-link" href="/doctors?edit={{ doctor.id }}">Edit</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}

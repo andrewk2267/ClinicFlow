@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | ClinicFlow</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="login-body">
+    <section class="login-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Clinic operations platform</p>
+        <h1>Run every outlet from one place.</h1>
+        <p class="subtle">
+          Manage patients, doctors, medicines, diagnostics, invoices, and reporting with a responsive experience for front desk staff, outlet managers, and administrators across Singapore.
+        </p>
+      </div>
+      <form class="form-card" method="post" action="/login">
+        <h2>Sign in</h2>
+        {% if error %}
+        <div class="alert">{{ error }}</div>
+        {% endif %}
+        <label>Username <input name="username" type="text" value="admin" required /></label>
+        <label>Password <input name="password" type="password" value="Admin123!" required /></label>
+        <p class="subtle">Demo users: admin, novena.manager, jurong.reception</p>
+        <button type="submit">Access ClinicFlow</button>
+      </form>
+    </section>
+  </body>
+</html>

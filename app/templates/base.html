@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title if title else "ClinicFlow" }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">CF</span>
+          <div>
+            <h1>ClinicFlow</h1>
+            <p>Singapore multi-outlet clinic operations</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="/dashboard">Dashboard</a>
+          <a href="/patients">Patients</a>
+          <a href="/doctors">Doctors</a>
+          <a href="/medicines">Medicines</a>
+          <a href="/tests">Diagnostic Tests</a>
+          <a href="/invoices">Invoicing</a>
+          <a href="/reports">Reports</a>
+          <a href="/maintenance">Maintenance</a>
+        </nav>
+        <div class="sidebar-footer">
+          {% if user %}
+          <p>{{ user.full_name }}</p>
+          <span>{{ user.role }} · {{ user.outlet.name }}</span>
+          <form method="post" action="/logout">
+            <button class="secondary-button" type="submit">Sign out</button>
+          </form>
+          {% endif %}
+        </div>
+      </aside>
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Patients</p>
+    <h2>Patient registration and maintenance</h2>
+  </div>
+</section>
+<section class="split-grid">
+  <article class="panel">
+    <div class="panel-title"><h3>{{ "Edit patient" if edit_patient else "Register patient" }}</h3></div>
+    <form class="form-grid" method="post" action="{{ '/patients/%s/edit'|format(edit_patient.id) if edit_patient else '/patients' }}">
+      <label>Outlet
+        <select name="outlet_id">{% for outlet in outlets %}<option value="{{ outlet.id }}" {% if edit_patient and edit_patient.outlet_id == outlet.id %}selected{% endif %}>{{ outlet.name }}</option>{% endfor %}</select>
+      </label>
+      <label>Medical Record No.<input name="medical_record_no" type="text" value="{{ edit_patient.medical_record_no if edit_patient else '' }}" required /></label>
+      <label>First Name<input name="first_name" type="text" value="{{ edit_patient.first_name if edit_patient else '' }}" required /></label>
+      <label>Last Name<input name="last_name" type="text" value="{{ edit_patient.last_name if edit_patient else '' }}" required /></label>
+      <label>Gender
+        <select name="gender"><option {% if edit_patient and edit_patient.gender == 'Female' %}selected{% endif %}>Female</option><option {% if edit_patient and edit_patient.gender == 'Male' %}selected{% endif %}>Male</option><option {% if edit_patient and edit_patient.gender == 'Other' %}selected{% endif %}>Other</option></select>
+      </label>
+      <label>Date of Birth<input name="date_of_birth" type="date" value="{{ edit_patient.date_of_birth.isoformat() if edit_patient else '' }}" required /></label>
+      <label>Phone<input name="phone" type="text" value="{{ edit_patient.phone if edit_patient else '+65 ' }}" required /></label>
+      <label>Email<input name="email" type="email" value="{{ edit_patient.email if edit_patient else '' }}" required /></label>
+      <label class="full-width">Address<textarea name="address" rows="3" required>{{ edit_patient.address if edit_patient else '' }}</textarea></label>
+      <button type="submit">{{ "Save Patient" if edit_patient else "Create Patient" }}</button>
+    </form>
+  </article>
+  <article class="panel">
+    <div class="panel-title"><h3>Patient directory</h3></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>MRN</th><th>Name</th><th>Outlet</th><th>Phone</th><th>Created</th><th></th></tr></thead>
+        <tbody>
+          {% for patient in patients %}
+          <tr>
+            <td>{{ patient.medical_record_no }}</td>
+            <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+            <td>{{ patient.outlet.name }}</td>
+            <td>{{ patient.phone }}</td>
+            <td>{{ patient.created_at.strftime("%Y-%m-%d") }}</td>
+            <td><a class="inline-link" href="/patients?edit={{ patient.id }}">Edit</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}

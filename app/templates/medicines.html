@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Medicines</p>
+    <h2>Pharmacy and inventory management</h2>
+  </div>
+</section>
+<section class="split-grid">
+  <article class="panel">
+    <div class="panel-title"><h3>{{ "Edit medicine" if edit_medicine else "Add medicine" }}</h3></div>
+    <form class="form-grid" method="post" action="{{ '/medicines/%s/edit'|format(edit_medicine.id) if edit_medicine else '/medicines' }}">
+      <label>SKU<input name="sku" type="text" value="{{ edit_medicine.sku if edit_medicine else '' }}" required /></label>
+      <label>Name<input name="name" type="text" value="{{ edit_medicine.name if edit_medicine else '' }}" required /></label>
+      <label>Category<input name="category" type="text" value="{{ edit_medicine.category if edit_medicine else '' }}" required /></label>
+      <label>Stock Quantity<input name="stock_quantity" type="number" min="0" value="{{ edit_medicine.stock_quantity if edit_medicine else 0 }}" required /></label>
+      <label>Reorder Level<input name="reorder_level" type="number" min="0" value="{{ edit_medicine.reorder_level if edit_medicine else 0 }}" required /></label>
+      <label>Unit Price<input name="unit_price" type="number" min="0" step="0.01" value="{{ edit_medicine.unit_price if edit_medicine else '' }}" required /></label>
+      <button type="submit">{{ "Save Medicine" if edit_medicine else "Create Medicine" }}</button>
+    </form>
+  </article>
+  <article class="panel">
+    <div class="panel-title"><h3>Inventory overview</h3></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>SKU</th><th>Name</th><th>Category</th><th>Stock</th><th>Reorder</th><th>Price</th><th></th></tr></thead>
+        <tbody>
+          {% for medicine in medicines %}
+          <tr>
+            <td>{{ medicine.sku }}</td>
+            <td>{{ medicine.name }}</td>
+            <td>{{ medicine.category }}</td>
+            <td>{{ medicine.stock_quantity }}</td>
+            <td>{{ medicine.reorder_level }}</td>
+            <td>{{ format_currency(medicine.unit_price) }}</td>
+            <td><a class="inline-link" href="/medicines?edit={{ medicine.id }}">Edit</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}

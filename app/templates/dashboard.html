@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Dashboard</p>
+    <h2>Operational overview</h2>
+  </div>
+</section>
+
+<section class="metrics-grid">
+  <article class="metric-card"><span>Outlets</span><strong>{{ metrics.outlets }}</strong></article>
+  <article class="metric-card"><span>Patients</span><strong>{{ metrics.patients }}</strong></article>
+  <article class="metric-card"><span>Tests</span><strong>{{ metrics.tests }}</strong></article>
+  <article class="metric-card"><span>Invoices</span><strong>{{ metrics.invoices }}</strong></article>
+  <article class="metric-card"><span>Revenue</span><strong>{{ format_currency(metrics.revenue) }}</strong></article>
+  <article class="metric-card"><span>Low Stock</span><strong>{{ metrics.low_stock }}</strong></article>
+</section>
+
+<section class="split-grid">
+  <article class="panel">
+    <div class="panel-title">
+      <h3>Revenue by outlet</h3>
+    </div>
+    <div class="bar-list">
+      {% for row in revenue_by_outlet %}
+      <div class="bar-item">
+        <span>{{ row.outlet }}</span>
+        <div class="bar-track"><div class="bar-fill" style="width: {{ (row.total / max_revenue * 100) if max_revenue else 0 }}%"></div></div>
+        <strong>{{ format_currency(row.total) }}</strong>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+  <article class="panel">
+    <div class="panel-title">
+      <h3>Recent invoices</h3>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>No.</th><th>Patient</th><th>Doctor</th><th>Outlet</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for invoice in recent_invoices %}
+          <tr>
+            <td>{{ invoice.invoice_number }}</td>
+            <td>{{ invoice.patient.first_name }} {{ invoice.patient.last_name }}</td>
+            <td>{{ invoice.doctor.full_name }}</td>
+            <td>{{ invoice.outlet.name }}</td>
+            <td><span class="status-chip">{{ invoice.status.value }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}

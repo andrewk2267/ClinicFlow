@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Diagnostic Tests</p>
+    <h2>Order tracking and laboratory workflow</h2>
+  </div>
+</section>
+<section class="split-grid">
+  <article class="panel">
+    <div class="panel-title"><h3>{{ "Edit test order" if edit_order else "Create test order" }}</h3></div>
+    <form class="form-grid" method="post" action="{{ '/tests/%s/edit'|format(edit_order.id) if edit_order else '/tests' }}">
+      <label>Outlet
+        <select name="outlet_id">{% for outlet in outlets %}<option value="{{ outlet.id }}" {% if edit_order and edit_order.outlet_id == outlet.id %}selected{% endif %}>{{ outlet.name }}</option>{% endfor %}</select>
+      </label>
+      <label>Patient
+        <select name="patient_id">{% for patient in patients %}<option value="{{ patient.id }}" {% if edit_order and edit_order.patient_id == patient.id %}selected{% endif %}>{{ patient.first_name }} {{ patient.last_name }}</option>{% endfor %}</select>
+      </label>
+      <label>Doctor
+        <select name="doctor_id">{% for doctor in doctors %}<option value="{{ doctor.id }}" {% if edit_order and edit_order.doctor_id == doctor.id %}selected{% endif %}>{{ doctor.full_name }}</option>{% endfor %}</select>
+      </label>
+      <label>Test
+        <select name="test_id">{% for test in tests %}<option value="{{ test.id }}" {% if edit_order and edit_order.test_id == test.id %}selected{% endif %}>{{ test.name }}</option>{% endfor %}</select>
+      </label>
+      <label>Status
+        <select name="status_value">{% for option in test_statuses %}<option value="{{ option }}" {% if edit_order and edit_order.status.value == option %}selected{% endif %}>{{ option }}</option>{% endfor %}</select>
+      </label>
+      <label class="full-width">Diagnosis Note<textarea name="diagnosis_note" rows="3" required>{{ edit_order.diagnosis_note if edit_order else '' }}</textarea></label>
+      <label class="full-width">Result Summary<textarea name="result_summary" rows="3">{{ edit_order.result_summary if edit_order and edit_order.result_summary else '' }}</textarea></label>
+      <button type="submit">{{ "Save Order" if edit_order else "Create Order" }}</button>
+    </form>
+  </article>
+  <article class="panel">
+    <div class="panel-title"><h3>Test orders</h3></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Requested</th><th>Patient</th><th>Test</th><th>Doctor</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td>{{ order.requested_at.strftime("%Y-%m-%d") }}</td>
+            <td>{{ order.patient.first_name }} {{ order.patient.last_name }}</td>
+            <td>{{ order.test.name }}</td>
+            <td>{{ order.doctor.full_name }}</td>
+            <td><span class="status-chip">{{ order.status.value }}</span></td>
+            <td><a class="inline-link" href="/tests?edit={{ order.id }}">Edit</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}

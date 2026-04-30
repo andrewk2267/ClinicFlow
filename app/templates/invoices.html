@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Invoicing</p>
+    <h2>Billing and medicine dispensing</h2>
+  </div>
+</section>
+<section class="split-grid">
+  <article class="panel">
+    <div class="panel-title"><h3>{{ "Edit invoice" if edit_invoice else "Create invoice" }}</h3></div>
+    <form class="form-grid" method="post" action="{{ '/invoices/%s/edit'|format(edit_invoice.id) if edit_invoice else '/invoices' }}">
+      <label>Outlet
+        <select name="outlet_id">{% for outlet in outlets %}<option value="{{ outlet.id }}" {% if edit_invoice and edit_invoice.outlet_id == outlet.id %}selected{% endif %}>{{ outlet.name }}</option>{% endfor %}</select>
+      </label>
+      <label>Patient
+        <select name="patient_id">{% for patient in patients %}<option value="{{ patient.id }}" {% if edit_invoice and edit_invoice.patient_id == patient.id %}selected{% endif %}>{{ patient.first_name }} {{ patient.last_name }}</option>{% endfor %}</select>
+      </label>
+      <label>Doctor
+        <select name="doctor_id">{% for doctor in doctors %}<option value="{{ doctor.id }}" {% if edit_invoice and edit_invoice.doctor_id == doctor.id %}selected{% endif %}>{{ doctor.full_name }}</option>{% endfor %}</select>
+      </label>
+      <label>Medicine
+        <select name="medicine_id">{% for medicine in medicines %}<option value="{{ medicine.id }}" {% if edit_invoice and edit_invoice.items and edit_invoice.items[0].medicine_id == medicine.id %}selected{% endif %}>{{ medicine.name }}</option>{% endfor %}</select>
+      </label>
+      <label>Quantity<input name="quantity" type="number" min="1" value="{{ edit_invoice.items[0].quantity if edit_invoice and edit_invoice.items else 1 }}" required /></label>
+      <label>Status
+        <select name="status_value">{% for option in invoice_statuses %}<option value="{{ option }}" {% if edit_invoice and edit_invoice.status.value == option %}selected{% endif %}>{{ option }}</option>{% endfor %}</select>
+      </label>
+      <label class="full-width">Notes<textarea name="notes" rows="3">{{ edit_invoice.notes if edit_invoice and edit_invoice.notes else '' }}</textarea></label>
+      <button type="submit">{{ "Save Invoice" if edit_invoice else "Issue Invoice" }}</button>
+    </form>
+  </article>
+  <article class="panel">
+    <div class="panel-title"><h3>Invoice history</h3></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Invoice</th><th>Patient</th><th>Outlet</th><th>Status</th><th>Items</th><th></th></tr></thead>
+        <tbody>
+          {% for invoice in invoices %}
+          <tr>
+            <td>{{ invoice.invoice_number }}</td>
+            <td>{{ invoice.patient.first_name }} {{ invoice.patient.last_name }}</td>
+            <td>{{ invoice.outlet.name }}</td>
+            <td><span class="status-chip">{{ invoice.status.value }}</span></td>
+            <td>{{ invoice.items|length }}</td>
+            <td><a class="inline-link" href="/invoices?edit={{ invoice.id }}">Edit</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}
